@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ROS 2 Bag Unpacker
+Comment=Inspect and extract ROS 2 recordings
+Exec=rosbag-unpacker %f
+Icon=package-x-generic
+Terminal=false
+Categories=Utility;
+Keywords=CARLA;ROS;ROS 2;Bag;LiDAR;
+StartupNotify=false
+StartupWMClass=Rosbagunpacker

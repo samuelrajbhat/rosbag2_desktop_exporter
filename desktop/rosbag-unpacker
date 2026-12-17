@@ -1,0 +1,17 @@
+#!/bin/bash
+
+fail() {
+    printf '%s\n' "$1" >&2
+    if [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]] && command -v zenity >/dev/null; then
+        zenity --error --title='ROS 2 Bag Unpacker' --text="$1"
+    fi
+    exit 1
+}
+
+ros_setup="${ROSBAG_UNPACKER_ROS_SETUP:-/opt/ros/humble/setup.bash}"
+[[ -r "$ros_setup" ]] || fail "ROS 2 Humble setup was not found at $ros_setup."
+# ROS setup files expect unset environment variables to be readable.
+source "$ros_setup" || fail 'Could not load the ROS 2 environment.'
+
+program_dir=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
+exec /usr/bin/python3 "$program_dir/../lib/rosbag-unpacker/rosbag_unpacker.py" "$@"

@@ -1,0 +1,34 @@
+# ROS bag recordings and SQLite sidecar files
+ros2_bags/
+ros2_bags_LIVE/
+recording_[0-9]*/
+*.bag
+*.db3
+*.db3-journal
+*.db3-shm
+*.db3-wal
+*.db3.zstd
+*.mcap
+*.mcap.zstd
+
+# Generated exports and partial extractions
+rosbag_exports/
+exports/
+*_unpacked_*/
+.rosbag_unpack_*/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Build products and Ubuntu release installers
+/build/
+/dist/
+*.egg-info/
+*.deb
